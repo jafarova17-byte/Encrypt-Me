@@ -1,0 +1,267 @@
+# Encrypt Me – Client-Side Privacy Tool
+
+## 🚀 Deployment Guide
+
+**Option 1: Vercel (Recommended)**
+1. Go to [vercel.com/new](https://vercel.com/new).
+2. Drag and drop your `index.html` file into the upload area.
+3. Click **Deploy**.
+4. Your site will be live at a URL like `https://encryptme.vercel.app`.
+
+**Option 2: Replit**
+1. Visit [replit.com](https://replit.com) → **Create Repl** → Select **HTML, CSS, JS**.
+2. Paste your `index.html` contents into the main file.
+3. Click **Run** → Preview your site instantly.
+
+**Option 3: Netlify**
+1. Go to [netlify.app/drop](https://app.netlify.com/drop).
+2. Drag your `index.html` file into the window.
+3. It will deploy automatically with a public link.
+
+---
+
+## 🔐 SEO & Meta Tags
+Include these in your `<head>` for best visibility:
+
+```html
+<meta name="title" content="Encrypt Me – Free Client-Side File Encryption Tool" />
+<meta name="description" content="AES-256-GCM encryption happens in your browser. Zero-knowledge, no servers, no signup." />
+<meta property="og:title" content="Encrypt Me – Secure Client-Side File Encryption" />
+<meta property="og:description" content="Encrypt and share files securely in your browser. Client-side AES-256-GCM encryption means no server sees your data." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://yourdomain.com/encryptme-preview.png" />
+<meta name="twitter:card" content="summary_large_image" />
+```
+
+---
+
+## 📁 File Structure
+```
+/EncryptMe
+ └── index.html   ← Main file with all styles and logic
+```
+
+---
+
+## 🧠 Tips
+- Use `<title>` and `<meta>` tags that include your keywords: *encrypt, client-side, secure, AES-256-GCM, privacy tool*.
+- Add a `robots.txt` and `sitemap.xml` if you expand to multiple pages.
+- For a custom domain, connect it via Vercel or Netlify dashboard.
+
+---
+
+**Live Privacy. Zero Servers. 100% You.**<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🔒 Encrypt Me – Client-Side Privacy Tool</title>
+  <meta name="description" content="Encrypt and share files safely, right in your browser. No server, no signup, total privacy." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f512.png" />
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --border:#e5e7eb;
+      --primary:#001f3f;
+      --primary-light:#003366;
+      --panel:#ffffff;
+      --panel-alt:#f8fafc;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial;background:var(--bg);color:var(--text)}
+    header{background:linear-gradient(135deg,var(--primary-light),var(--primary));color:#fff;text-align:center;padding:60px 20px 60px}
+    header h3{font-size:clamp(18px,3vw,22px);color:#e0e7ff;margin:0 0 12px}
+    header h1{font-size:clamp(32px,5vw,56px);margin:0;color:#fff}
+    header p{max-width:720px;margin:12px auto;color:#e2e8f0;font-size:18px}
+    header .features{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+    header .features span{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:15px}
+    .btn-main{background:#fff;color:var(--primary);padding:14px 20px;border-radius:10px;font-weight:700;border:0;cursor:pointer;margin-top:20px;margin-bottom:24px}
+    .btn-main:hover{background:#e0e7ff}
+    h2{color:var(--primary);margin:12px 0 8px}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+    .card{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:24px;margin:20px auto;max-width:1150px;box-shadow:0 2px 8px rgba(0,31,63,.08)}
+    .muted{color:var(--muted)}
+    .tabs{display:flex;justify-content:center;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:420px;margin:22px auto 8px;background:#fff}
+    .tab{flex:1;padding:10px 14px;text-align:center;cursor:pointer;font-weight:700;color:var(--primary);background:#fff;border:0}
+    .tab:not(.active):hover{background:#f1f5f9}
+    .tab.active{background:var(--primary);color:#fff}
+    label{font-weight:600;margin:8px 0 4px;display:block;color:var(--primary)}
+    input[type=file],input[type=text],select,textarea{width:100%;background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--text)}
+    textarea{min-height:70px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:760px){.row{grid-template-columns:1fr}}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    button{cursor:pointer;border:0;border-radius:10px;padding:12px 14px;font-weight:700}
+    .btn{background:var(--primary);color:#fff}
+    .btn:hover{background:var(--primary-light)}
+    .btn-secondary{background:#e5e7eb;color:var(--text)}
+    .output{word-break:break-all;background:var(--panel-alt);border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--text)}
+    .notice{font-size:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:10px}
+    .feature-boxes{display:flex;justify-content:space-between;align-items:stretch;gap:30px;margin-top:40px;text-align:left}
+    .feature-box{flex:1;border:1px solid var(--border);border-radius:10px;padding:30px;background:var(--panel-alt);position:relative;min-height:180px}
+    .feature-box .fx-ico{position:absolute;left:20px;top:20px;width:28px;height:28px;color:var(--primary);opacity:.95}
+    .feature-box .fx-ico svg{width:28px;height:28px;display:block}
+    .feature-box h3{margin-left:70px;margin-top:0;color:var(--primary);font-size:20px}
+    .feature-box p{margin-left:70px;color:var(--text);font-size:16px;line-height:1.8;max-width:90%}
+    .steps{position:relative;margin:20px 0 0 0}
+    .steps::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:2px;background:var(--border)}
+    .step{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 16px 16px 90px;margin:0 0 14px}
+    .step .num{position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;box-shadow:0 0 0 3px #fff}
+    .step .ico{position:absolute;left:54px;top:16px;width:24px;height:24px;opacity:.95;color:var(--primary-light)}
+    .step h3{margin:0 0 6px;color:var(--primary);font-size:18px}
+    .step p{margin:0;color:var(--text);font-size:15px;line-height:1.7}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <h3>Client-side encryption • Zero-knowledge</h3>
+      <h1>Encrypt & Share Files Securely</h1>
+      <p>Military-grade AES-256 encryption happens in your browser. Your files never touch our servers unencrypted.</p>
+      <button class="btn-main" id="cta">Start Encrypting</button>
+      <div class="features">
+        <span>No server storage</span>
+        <span>End-to-end encrypted</span>
+        <span>Auto-expiring links</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="tabs" role="tablist" aria-label="Encrypt or Decrypt">
+      <button id="tab-encrypt" class="tab active" role="tab" aria-selected="true" aria-controls="encrypt-card">Encrypt</button>
+      <button id="tab-decrypt" class="tab" role="tab" aria-selected="false" aria-controls="decrypt-card">Decrypt</button>
+    </div>
+    <section class="card" id="encrypt-card">
+      <h2>Encrypt File</h2>
+      <p class="muted">Encrypt locally, then either download a <strong>.enc</strong> file or generate a <strong>secure link</strong> for small files.</p>
+      <div class="row">
+        <div>
+          <label for="file">Choose File</label>
+          <input id="file" type="file" />
+        </div>
+        <div>
+          <label for="pass">Passphrase (optional)</label>
+          <input id="pass" type="text" placeholder="e.g., maple-canoe-planet" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="expiry">Link Expiry (optional)</label>
+          <select id="expiry">
+            <option value="0">No expiry</option>
+            <option value="3600">1 hour</option>
+            <option value="86400">24 hours</option>
+            <option value="604800">7 days</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btn-encrypt">Encrypt</button>
+          <button class="btn-secondary" id="btn-clear">Clear</button>
+        </div>
+      </div>
+      <div id="warn" class="notice" style="display:none;margin-top:12px"></div>
+      <div class="actions" id="out-actions" style="display:none;margin-top:8px">
+        <button class="btn-secondary" id="download-enc">Download .enc</button>
+        <button class="btn-secondary" id="copy-pass">Copy Passphrase</button>
+        <button class="btn-secondary" id="copy-link" style="display:none">Copy Secure Link</button>
+      </div>
+      <div id="out-link" class="output" style="display:none;margin-top:12px"></div>
+    </section>
+    <section class="card" id="why-encryptme">
+      <h2 style="text-align:center;">Why Choose Encrypt Me?</h2>
+      <p class="muted" style="text-align:center;">Military-grade encryption meets simple, intuitive design</p>
+      <div class="feature-boxes">
+        <div class="feature-box">
+          <span class="fx-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V6l-8-3-8 3v6c0 6 8 10 8 10z"/>
+            </svg>
+          </span>
+          <h3>Military-Grade Security</h3>
+          <p>AES-256-GCM encryption protects your files with the same standard used by governments worldwide.</p>
+        </div>
+        <div class="feature-box">
+          <span class="fx-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h7l-1 8 11-14h-7l1-6z"/>
+            </svg>
+          </span>
+          <h3>Lightning Fast</h3>
+          <p>Client-side encryption means instant processing. No uploading to servers, no waiting.</p>
+        </div>
+        <div class="feature-box">
+          <span class="fx-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 3"/>
+            </svg>
+          </span>
+          <h3>Auto-Expiring Links</h3>
+          <p>Set custom expiration times for your encrypted files. Links automatically expire after the set time.</p>
+        </div>
+      </div>
+    </section>
+    <section class="card" id="how-it-works">
+      <h2 style="text-align:center;">How It Works</h2>
+      <p class="muted" style="text-align:center;max-width:760px;margin:0 auto 20px">Simple, secure file encryption in four easy steps.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <span class="ico">⬆️</span>
+          <h3>Upload Your File</h3>
+          <p>Select any file from your device or drag and drop it into the upload zone.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <span class="ico">🔒</span>
+          <h3>Encrypt Locally</h3>
+          <p>Your file is encrypted in your browser using AES‑256‑GCM. It never touches our servers unencrypted.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <span class="ico">🔗</span>
+          <h3>Share Secure Link</h3>
+          <p>Get a unique secure link or download a <code>.enc</code> file to share.</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <span class="ico">⬇️</span>
+          <h3>Recipient Decrypts</h3>
+          <p>They use the link or file plus your passphrase to decrypt and download securely.</p>
+        </div>
+      </div>
+    </section>
+    <section class="card" id="decrypt-card" style="display:none">
+      <h2>Decrypt File</h2>
+      <label for="link">Secure link (optional)</label>
+      <textarea id="link" placeholder="Paste a secure link generated by Encrypt Me"></textarea>
+      <div class="row">
+        <div>
+          <label for="file2">Encrypted File (.enc)</label>
+          <input id="file2" type="file" accept=".enc" />
+        </div>
+        <div>
+          <label for="pass2">Passphrase</label>
+          <input id="pass2" type="text" placeholder="Enter or paste passphrase" />
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-decrypt">Decrypt</button>
+        <button class="btn-secondary" id="btn-clear2">Clear</button>
+      </div>
+      <div id="dec-out" class="output" style="display:none;margin-top:12px"></div>
+      <div class="actions" id="dec-actions" style="display:none">
+        <button class="btn-secondary" id="save-plain">Download Decrypted File</button>
+      </div>
+    </section>
+  </main>
+  <footer style="text-align:center;color:var(--muted);margin:28px 0">
+  © <span id="y"></span> Encrypt Me — client-side privacy<br/>
+  <span style="display:block;margin-top:6px;color:var(--text);font-size:14px;">AES-256-GCM Encryption • Client-side Processing • Zero-knowledge Architecture</span>
+  <span style="display:block;margin-top:2px;font-size:14px;">Your files are encrypted in your browser and never stored on our servers.</span>
+</footer>
+</body>
+</html>
